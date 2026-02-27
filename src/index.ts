@@ -2,6 +2,12 @@ import {faker} from '@faker-js/faker';
 
 class Sorter{
     constructor(public collection: number[]){}
+
+    sort(): void{
+        const collection = this.collection;
+
+        console.log(collection) ;
+    }
 }
 
 const sorter = new Sorter(faker.helpers.arrayElements(
@@ -9,4 +15,4 @@ const sorter = new Sorter(faker.helpers.arrayElements(
     20
 ));
 
-console.log(sorter.collection); 
+console.log(sorter.sort()); 
