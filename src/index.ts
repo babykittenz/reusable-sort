@@ -1,5 +1,12 @@
-const logSomething = (message: string): void => {
-    console.log(message);
+import {faker} from '@faker-js/faker';
+
+class Sorter{
+    constructor(public collection: number[]){}
 }
 
-logSomething('This is a reusable sort module.');
+const sorter = new Sorter(faker.helpers.arrayElements(
+    Array.from({length:100}, () => faker.number.int({min:1, max:1000})),
+    20
+));
+
+console.log(sorter.collection); 
