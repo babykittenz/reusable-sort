@@ -1,14 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Sorter = void 0;
+// Sorter class that can sort any collection that implements the Sortable interface
 class Sorter {
-    // adding public before the parameter automatically creates a class property and assigns the value to it
-    // same as writing:
-    // collection: number[];
-    //
-    // constructor(collection: number[]){
-    //     this.collection = collection;
-    // }
     constructor(collection) {
         this.collection = collection;
     }

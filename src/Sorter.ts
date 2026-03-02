@@ -1,15 +1,13 @@
-import { NumbersCollection } from "./NumbersCollection";
+// Sortable is defined by leftIndex and rightIndex to compare and swap elements of a collection
+interface Sortable {
+  length: number;
+  compare(leftIndex: number, rightIndex: number): boolean;
+  swap(leftIndex: number, rightIndex: number): void;
+}
 
+// Sorter class that can sort any collection that implements the Sortable interface
 export class Sorter {
-  // adding public before the parameter automatically creates a class property and assigns the value to it
-  // same as writing:
-  // collection: number[];
-  //
-  // constructor(collection: number[]){
-  //     this.collection = collection;
-  // }
-
-  constructor(public collection: NumbersCollection) {}
+  constructor(public collection: Sortable) {}
 
   sort(): void {
     const { length } = this.collection;

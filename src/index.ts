@@ -1,5 +1,6 @@
 import { faker } from "@faker-js/faker";
 import { NumbersCollection } from "./NumbersCollection.js";
+import { CharactersCollection } from "./CharactersCollection.js";
 import { Sorter } from "./Sorter.js";
 
 let numbersCollection = new NumbersCollection(
@@ -8,7 +9,11 @@ let numbersCollection = new NumbersCollection(
     20,
   ),
 );
+let charactersCollection = new CharactersCollection(
+  faker.string.alphanumeric(20),
+);
+const numbersSorter = new Sorter(numbersCollection);
+const stringSorter = new Sorter(charactersCollection);
 
-const sorter = new Sorter(numbersCollection);
-
-sorter.sort();
+numbersSorter.sort();
+stringSorter.sort();
